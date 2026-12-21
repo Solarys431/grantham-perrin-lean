@@ -1,11 +1,16 @@
 <h1 align="center">
-  <img src="artwork/grantham-perrin.webp" width="100%" alt="Grantham and Perrin — a gold trefoil and three marked points on a midnight-blue field">
+  <img src="artwork/grantham-perrin.webp" width="100%" alt="Grantham and Perrin: a gold trefoil and three marked points on a midnight-blue field">
 </h1>
 
 <p align="center">
   <strong>Daniele Cappello</strong><br>
   <em>Grantham's counting conjecture for a fixed polynomial<br>
   and a sharper bound for Perrin signature I</em>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/Solarys431/grantham-perrin-lean/releases/download/v3/grantham.pdf">Read the paper in English (PDF)</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://github.com/Solarys431/grantham-perrin-lean/releases/download/v3/grantham_it.pdf">Leggi l’articolo in italiano (PDF)</a></strong>
 </p>
 
 <p align="center">
@@ -174,8 +179,9 @@ The three loops evoke the cyclic permutation of the roots of the Perrin cubic. T
 
 ## Licence
 
-The Lean code and its accompanying project files in this directory are
-licensed under the [Apache License, Version 2.0](LICENSE).
-This does not license the separate manuscript, UNICO/NOUS or third-party
-dependencies. Cited works and dependencies retain their respective licences.
+The Lean code and accompanying repository files are licensed under
+[Apache-2.0](LICENSE). Both manuscript PDFs are licensed separately under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The English edition is the reference text. Neither licence covers UNICO/NOUS.
+Cited works and dependencies retain their respective licences.
 Please cite the manuscript and identify the version of the code used.
