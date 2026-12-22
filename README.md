@@ -14,10 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="Challenge.lean#L112">Statements</a> &nbsp;·&nbsp;
-  <a href="Solution.lean#L25">Proofs</a> &nbsp;·&nbsp;
+  <a href="lean/">Lean project</a> &nbsp;·&nbsp;
+  <a href="lean/Challenge.lean#L112">Statements</a> &nbsp;·&nbsp;
+  <a href="lean/Solution.lean#L25">Proofs</a> &nbsp;·&nbsp;
   <a href="#verification">Reproduce the checks</a> &nbsp;·&nbsp;
-  <a href="formalization.yaml">Metadata</a>
+  <a href="lean/formalization.yaml">Metadata</a>
 </p>
 
 **How often can a composite number pass a test designed for primes?**
@@ -68,7 +69,7 @@ The nonuniformity proposition in the manuscript and any finite computational sea
 
 ## The three-cycle · Lemma 8
 
-For each positive integer $d$, consider the set $\mathcal P_d$ of primes $p$ for which the three distinct roots of the Perrin cubic in characteristic $p$ have exact multiplicative order $d$ and some power map permutes them in a three-cycle. The exponent may vary with $p$. The [definition](Challenge.lean#L136) requires neither a composite witness nor an irreducible reduction.
+For each positive integer $d$, consider the set $\mathcal P_d$ of primes $p$ for which the three distinct roots of the Perrin cubic in characteristic $p$ have exact multiplicative order $d$ and some power map permutes them in a three-cycle. The exponent may vary with $p$. The [definition](lean/Challenge.lean#L136) requires neither a composite witness nor an irreducible reduction.
 
 This set is finite. Put $s=\lfloor\sqrt d\rfloor$ and let $r$ count the distinct prime divisors of $d$ congruent to 1 modulo 3. For a nonempty set we have $d\ge7$, $r\ge1$ and
 
@@ -80,8 +81,8 @@ Each prime supports at least two orientations. For each orientation, all its pri
 
 | Order | What the proof establishes |
 | ---: | --- |
-| **13** | [The prime 3 belongs to this set.](Solution.lean#L98) This is a local example, not a signature-I composite. |
-| **91** | [No prime belongs to this set.](Solution.lean#L94) The equality P(5) = P(6) = 5 makes this case exceptional. |
+| **13** | [The prime 3 belongs to this set.](lean/Solution.lean#L98) This is a local example, not a signature-I composite. |
+| **91** | [No prime belongs to this set.](lean/Solution.lean#L94) The equality P(5) = P(6) = 5 makes this case exceptional. |
 
 ## Audit map
 
@@ -89,16 +90,16 @@ Each target is in the namespace `GranthamPerrinAudit`, module `Solution`.
 
 | Target | Manuscript | Proof |
 | --- | --- | --- |
-| [fixed_polynomial](Solution.lean#L25) | Theorem 1 | [Fixed-polynomial bound](PerrinGrantham/GranthamFinale.lean) |
-| [perrin_signature_I](Solution.lean#L67) | Theorem 2 | [New global proof](SharpApply.lean) |
-| [sharp_count](Solution.lean#L86) | Lemma 8, (7.4) | [Sharp fibre bound](SharpFinal.lean) |
-| [excluded_91](Solution.lean#L94) | Lemma 8 | [Exceptional order](SharpTrace.lean) |
-| [positive_13](Solution.lean#L98) | Lemma 8 | [Positive control](SharpChecks.lean) |
-| [constant_one](Solution.lean#L102) | Proof of Theorem 2 | [Multiplicity](SharpApply.lean) |
+| [fixed_polynomial](lean/Solution.lean#L25) | Theorem 1 | [Fixed-polynomial bound](lean/PerrinGrantham/GranthamFinale.lean) |
+| [perrin_signature_I](lean/Solution.lean#L67) | Theorem 2 | [New global proof](lean/SharpApply.lean) |
+| [sharp_count](lean/Solution.lean#L86) | Lemma 8, (7.4) | [Sharp fibre bound](lean/SharpFinal.lean) |
+| [excluded_91](lean/Solution.lean#L94) | Lemma 8 | [Exceptional order](lean/SharpTrace.lean) |
+| [positive_13](lean/Solution.lean#L98) | Lemma 8 | [Positive control](lean/SharpChecks.lean) |
+| [constant_one](lean/Solution.lean#L102) | Proof of Theorem 2 | [Multiplicity](lean/SharpApply.lean) |
 
 `Challenge.lean` imports only Mathlib. Its six intentional theorem holes
 are not part of the proof. `Solution.lean` does not import the challenge.
-Build them as separate targets. [SharpChecks](SharpChecks.lean) proves
+Build them as separate targets. [SharpChecks](lean/SharpChecks.lean) proves
 that the direct condition on three roots is equivalent to membership
 in the set defined using the intrinsic period.
 
@@ -106,12 +107,15 @@ in the set defined using the intrinsic period.
 
 On 21 December 2026 a local, sandboxed Linux ARM64 run accepted all six targets. Statement comparison, the axiom check and all six kernel checks succeeded.
 
-From the repository root, with the pinned toolchain and dependencies, on
+On `main`, start at the repository root with the pinned toolchain and dependencies, on
 Linux with bubblewrap and working user namespaces:
 
 ```sh
+cd lean
 lake comparator --config comparator.json --paranoid --json
 ```
+
+For the archived [v3 release](https://github.com/Solarys431/grantham-perrin-lean/tree/v3), omit `cd lean`: the project was at the repository root.
 
 Look for exit code 0, `sandboxed: true`, `judgement: accepted` and successful
 reports for both exports, statement comparison, the axiom check and the
@@ -128,7 +132,7 @@ Run it only on a public repository and only if the stated maintainer role
 is accurate. No automatic release or archive upload is configured.
 
 The port keeps the original recurrences. The five lines defining Q were
-moved verbatim next to P in PerrinGrantham/Perrin.lean so that Lean shares
+moved verbatim next to P in `lean/PerrinGrantham/Perrin.lean` so that Lean shares
 the same generated pattern matcher in both modules. This is required for
 structural comparison. Challenge still imports only Mathlib. NanoDa is run
 as one of the bundled checkers by `--paranoid`, not registered twice.
